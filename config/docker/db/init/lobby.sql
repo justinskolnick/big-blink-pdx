@@ -43,7 +43,7 @@ CREATE TABLE `city_office_terms` (
   CONSTRAINT `fk_city_office_term_city_office` FOREIGN KEY (`city_office_id`) REFERENCES `city_offices` (`id`),
   CONSTRAINT `fk_city_office_term_election` FOREIGN KEY (`election_id`) REFERENCES `elections` (`id`),
   CONSTRAINT `fk_city_office_term_person` FOREIGN KEY (`person_id`) REFERENCES `people` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=65 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -108,7 +108,14 @@ INSERT INTO `city_office_terms` VALUES
 (54,1281,2,4,'year',51,'2003-01-01','2006-12-31',NULL,NULL,'2026-09-08 18:42:34',NULL),
 (55,1286,1,4,'year',54,'2001-01-01','2004-12-31',NULL,NULL,'2026-09-08 18:42:34',NULL),
 (56,1282,3,4,'year',54,'2001-01-01','2004-12-31',NULL,NULL,'2026-09-08 18:42:34',NULL),
-(57,97,6,4,'year',54,'2001-01-01','2004-12-31','2002-05-30','resignation','2026-09-08 18:42:34',NULL);
+(57,97,6,4,'year',54,'2001-01-01','2004-12-31','2002-05-30','resignation','2026-09-08 18:42:34',NULL),
+(58,1140,2,4,'year',1,'2027-01-01','2030-12-31',NULL,NULL,'2026-12-01 19:29:48',NULL),
+(59,1090,13,4,'year',1,'2027-01-01','2030-12-31',NULL,NULL,'2026-12-01 19:29:48',NULL),
+(60,156,14,4,'year',1,'2027-01-01','2030-12-31',NULL,NULL,'2026-12-01 19:29:48',NULL),
+(61,165,15,4,'year',1,'2027-01-01','2030-12-31',NULL,NULL,'2026-12-01 19:29:48',NULL),
+(62,1037,16,4,'year',1,'2027-01-01','2030-12-31',NULL,NULL,'2026-12-01 19:29:48',NULL),
+(63,1082,17,4,'year',1,'2027-01-01','2030-12-31',NULL,NULL,'2026-12-01 19:29:48',NULL),
+(64,73,18,4,'year',1,'2027-01-01','2030-12-31',NULL,NULL,'2026-12-01 19:29:48',NULL);
 /*!40000 ALTER TABLE `city_office_terms` ENABLE KEYS */;
 UNLOCK TABLES;
 commit;
@@ -82032,4 +82039,4 @@ commit;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-10-30 20:30:05
+-- Dump completed on 2026-12-01 21:06:31
