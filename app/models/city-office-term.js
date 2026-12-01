@@ -93,6 +93,7 @@ class CityOfficeTerm extends Base {
       dateEndReason: this.readableDateEndReason,
       dateStart: this.readableDateStart,
       tenure: this.tenure,
+      termLengths: this.readableTermLengths,
       id: this.id,
       raw: {
         dateStart: this.dateStart,
@@ -173,6 +174,14 @@ class CityOfficeTerm extends Base {
     return this.terms.map(term => term.dates.endReason).reverse().at(-1);
   }
 
+  get electionHistory() {
+    return this.elections.map(election => election.adapted);
+  }
+
+  get electionYears() {
+    return [...this.elections].reverse().map(election => election.year);
+  }
+
   get id() {
     return this.getData('id');
   }
@@ -193,19 +202,24 @@ class CityOfficeTerm extends Base {
     return this.dateEndReason;
   }
 
-  get readableTenure() {
-    const number = getMonthsToYears(this.tenure.number);
-    const numeral = toNumeral(number);
-    const unit = TIME_YEAR;
+  getTermLength(number, unit) {
+    const years = (unit === TIME_MONTH) ? getMonthsToYears(number) : number;
+    const numeral = toNumeral(years);
 
     return this.getLabel('number-unit', null, {
       number: typeof numeral === 'string' ? this.getLabel(numeral, 'numeral') : numeral,
-      unit: this.getLabel(unit, 'unit'),
+      unit: this.getLabel(TIME_YEAR, 'unit'),
     });
   }
 
-  get electionHistory() {
-    return this.elections.map(election => election.adapted);
+  get readableTenure() {
+    return this.getTermLength(this.tenure.number, this.tenure.unit);
+  }
+
+  get readableTermLengths() {
+    return [...this.terms].reverse().map(termLength =>
+      this.getTermLength(termLength.number, termLength.unit)
+    );
   }
 
   get tenure() {

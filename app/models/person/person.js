@@ -81,7 +81,13 @@ class Person extends IncidentedBase {
 
         if (term.cityOffice.isElected()) {
           if (term.cityOffice.isCityCouncilor()) {
-            if (term.isCurrent()) {
+            if (term.wasReelected()) {
+              if (term.termCount - 1 > 1) {
+                termKey = 'overview_details_elected_council_reelected';
+              } else {
+                termKey = 'overview_details_elected_council_reelected';
+              }
+            } else if (term.isCurrent()) {
               termKey = 'overview_details_elected_council_current';
             } else if (term.died()) {
               termKey = 'overview_details_elected_council_died';
@@ -106,14 +112,18 @@ class Person extends IncidentedBase {
             } else {
               termKey = 'overview_details_elected_commission';
             }
+          } else if (term.wasReelected()) {
+            if (term.termCount - 1 > 1) {
+              termKey = 'overview_details_elected_position_reelected_multiple';
+            } else {
+              termKey = 'overview_details_elected_position_reelected';
+            }
           } else if (term.isCurrent()) {
             termKey = 'overview_details_elected_position_current';
           } else if (term.died()) {
             termKey = 'overview_details_elected_position_reelected_past_died';
           } else if (term.resigned()) {
             termKey = 'overview_details_elected_position_reelected_past_resigned';
-          } else if (term.wasReelected()) {
-            termKey = 'overview_details_elected_position_reelected_past';
           } else if (i > 0) {
             termKey = 'overview_details_elected_position_prior';
           } else {
@@ -122,21 +132,28 @@ class Person extends IncidentedBase {
         }
 
         if (termKey) {
+          /* eslint-disable camelcase */
           return this.getLabel(termKey, labelPrefix, {
-            date_end: term.readableDateEnd, // eslint-disable-line camelcase
-            date_end_actual: term.readableDateEndActual, // eslint-disable-line camelcase
-            date_start: term.readableDateStart, // eslint-disable-line camelcase
+            date_end: term.readableDateEnd,
+            date_end_actual: term.readableDateEndActual,
+            date_start: term.readableDateStart,
             duration: term.readableTenure,
             name: (i > 0) ? capitalize(this.getData('pronoun_subject')) : this.getData('given'),
             pronoun: this.getData('pronoun_subject'),
-            pronoun_initial: capitalize(this.getData('pronoun_subject')), // eslint-disable-line camelcase
-            pronoun_possessive: this.getData('pronoun_possessive'), // eslint-disable-line camelcase
+            pronoun_initial: capitalize(this.getData('pronoun_subject')),
+            pronoun_possessive: this.getData('pronoun_possessive'),
             district: term.cityOffice.getData('district'),
             office: term.cityOffice.office,
             ordinal: toOrdinal(term.termCount),
-            election_year: term.electionHistory.at(0).year, // eslint-disable-line camelcase
+            election_year: term.electionHistory.at(0).year,
+            election_year_latest: term.electionYears.at(-1),
+            reelection_count: this.getLabel(`adverb_${term.termCount - 1}`, 'numeral'),
+            reelection_verb: (term.isCurrent()) ? this.getLabel('has_been', 'verb') :  this.getLabel('was', 'verb'),
+            term_length_initial: term.readableTermLengths.at(0),
+            term_length_latest: term.readableTermLengths.at(-1),
             terms: `${toNumeral(term.termCount)} ${pluralize(this.getLabel('term'), term.termCount)}`,
           });
+          /* eslint-enable camelcase */
         }
 
         return null;

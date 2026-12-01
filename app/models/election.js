@@ -15,6 +15,10 @@ class Election extends Base {
       },
     });
   }
+
+  get year() {
+    return this.getData('year');
+  }
 }
 
 module.exports = Election;

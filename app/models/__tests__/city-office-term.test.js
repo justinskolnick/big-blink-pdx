@@ -96,7 +96,7 @@ describe('collect', () => {
 
         expect(adapted).toEqual([
           {
-            dateEnd: 'December 31, 2028',
+            dateEnd: 'December 31, 2026',
             dateEndActual: null,
             dateEndReason: null,
             dateStart: 'January 1, 2025',
@@ -113,20 +113,23 @@ describe('collect', () => {
             ],
             id: 8,
             office: {
-              district: 2,
-              id: 12,
+              district: 3,
+              id: 13,
               isElected: true,
               office: 'City Councilor',
-              position: 3,
+              position: 1,
             },
             raw: {
-              dateEnd: '2028-12-31',
+              dateEnd: '2026-12-31',
               dateStart: '2025-01-01',
             },
             tenure: {
-              number: 48,
+              number: 24,
               unit: 'month',
             },
+            termLengths: [
+              'two-year',
+            ],
           },
           {
             dateEnd: 'December 31, 2024',
@@ -169,6 +172,10 @@ describe('collect', () => {
               number: 39,
               unit: 'month',
             },
+            termLengths: [
+              'one-year',
+              'two-year',
+            ],
           }
         ]);
       });
@@ -219,7 +226,7 @@ describe('collect', () => {
       describe('tenure', () => {
         test('returns the expected value', () => {
           expect(collected.at(0).tenure).toEqual({
-            number: 48,
+            number: 24,
             unit: 'month',
           });
           expect(collected.at(1).tenure).toEqual({
@@ -321,6 +328,10 @@ describe('collect', () => {
               number: 96,
               unit: 'month',
             },
+            termLengths: [
+              'four-year',
+              'four-year',
+            ],
           },
           {
             dateEnd: 'December 31, 2020',
@@ -354,6 +365,9 @@ describe('collect', () => {
               number: 48,
               unit: 'month',
             },
+            termLengths: [
+              'four-year',
+            ],
           },
         ]);
       });
@@ -478,6 +492,9 @@ describe('with a mayor', () => {
           number: 48,
           unit: 'month',
         },
+        termLengths: [
+          'four-year',
+        ],
       });
     });
   });
@@ -565,6 +582,9 @@ describe('with a city commissioner', () => {
           number: 24,
           unit: 'month',
         },
+        termLengths: [
+          'two-year',
+        ],
       });
     });
   });
@@ -622,17 +642,17 @@ describe('with a city councilor', () => {
     describe('adapt()', () => {
       test('returns the expected object', () => {
         expect(cityOfficeTerm.adapted).toEqual({
-          dateEnd: 'December 31, 2028',
+          dateEnd: 'December 31, 2026',
           dateEndActual: null,
           dateEndReason: null,
           dateStart: 'January 1, 2025',
           id: 8,
           office: {
-            district: 2,
-            id: 12,
+            district: 3,
+            id: 13,
             isElected: true,
             office: 'City Councilor',
-            position: 3,
+            position: 1,
           },
           elections: [
             {
@@ -646,20 +666,23 @@ describe('with a city councilor', () => {
             },
           ],
           raw: {
-            dateEnd: '2028-12-31',
+            dateEnd: '2026-12-31',
             dateStart: '2025-01-01',
           },
           tenure: {
-            number: 48,
+            number: 24,
             unit: 'month',
           },
+          termLengths: [
+            'two-year',
+          ],
         });
       });
     });
 
     describe('readableTenure()', () => {
       test('returns the expected value', () => {
-        expect(cityOfficeTerm.readableTenure).toEqual('four-year');
+        expect(cityOfficeTerm.readableTenure).toEqual('two-year');
       });
     });
 

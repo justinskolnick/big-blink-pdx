@@ -102,11 +102,11 @@ describe('with a city councilor', () => {
   describe('adapt()', () => {
     test('returns the expected object', () => {
       expect(cityOffice.adapted).toEqual({
-        district: 2,
-        id: 12,
+        district: 3,
+        id: 13,
         isElected: true,
         office: 'City Councilor',
-        position: 3,
+        position: 1,
       });
     });
   });

@@ -1,8 +1,8 @@
 {
-    "id": 12,
+    "id": 13,
     "office": "City Councilor",
-    "district": 2,
-    "position": 3,
+    "district": 3,
+    "position": 1,
     "is_elected": 1,
     "date_start": "2025-01-01",
     "date_end": null

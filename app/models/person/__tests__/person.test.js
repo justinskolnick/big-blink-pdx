@@ -12,8 +12,10 @@ const resultCityCommissioner = require('../../__fixtures__/city-office-term/resu
 const resultCityCouncilor = require('../../__fixtures__/city-office-term/result-city-councilor.json');
 const resultCityCouncilorDied = require('../../__fixtures__/city-office-term/result-city-councilor-died.json');
 const resultCityCouncilorResigned = require('../../__fixtures__/city-office-term/result-city-councilor-resigned.json');
+const resultCityCouncilorReelected = require('../../__fixtures__/city-office-term/result-city-councilor-reelected.json');
 const resultElection2022Primary = require('../../__fixtures__/elections/result-2022-primary.json');
 const resultElection2024General = require('../../__fixtures__/elections/result-2024-general.json');
+const resultElection2026General = require('../../__fixtures__/elections/result-2026-general.json');
 const resultLobbyist = require('../../__fixtures__/person/result-lobbyist.json');
 const resultOfficial = require('../../__fixtures__/person/result-official.json');
 const resultPersonStats = require('../__mocks__/result-person-stats.json');
@@ -115,7 +117,7 @@ describe('getOverviewDetails()', () => {
         expect(person.getOverviewDetails({
           terms: [cityOfficeTerm],
         })).toEqual([
-          'John was elected to a four-year term as City Councilor for District 2 starting on January 1, 2025.'
+          'John was elected to a two-year term as City Councilor for District 3 starting on January 1, 2025.'
         ]);
       });
     });
@@ -139,7 +141,7 @@ describe('getOverviewDetails()', () => {
           expect(person.getOverviewDetails({
             terms: [cityOfficeTerm],
           })).toEqual([
-            'John was elected to a four-year term as City Councilor for District 2 starting on January 1, 2025. He died in office on November 30, 2025.',
+            'John was elected to a four-year term as City Councilor for District 3 starting on January 1, 2025. He died in office on November 30, 2025.',
           ]);
         });
       });
@@ -172,7 +174,7 @@ describe('getOverviewDetails()', () => {
           expect(person.getOverviewDetails({
             terms: [cityOfficeTerm, cityOfficeTermPrior],
           })).toEqual([
-            'John was elected to a four-year term as City Councilor for District 2 starting on January 1, 2025. He died in office on November 30, 2025.',
+            'John was elected to a four-year term as City Councilor for District 3 starting on January 1, 2025. He died in office on November 30, 2025.',
             'He served on the former City Commission between January 1, 2023, and December 31, 2024.',
           ]);
         });
@@ -197,11 +199,42 @@ describe('getOverviewDetails()', () => {
         expect(person.getOverviewDetails({
           terms: [cityOfficeTerm],
         })).toEqual([
-          'John was elected to a four-year term as City Councilor for District 2 starting on January 1, 2025. He resigned effective November 30, 2025.',
+          'John was elected to a four-year term as City Councilor for District 3 starting on January 1, 2025. He resigned effective November 30, 2025.',
         ]);
       });
     });
 
+    describe('who was reelected', () => {
+      beforeAll(() => {
+        cityOfficeTerm = new CityOfficeTerm(resultCityCouncilorReelected);
+        election = new Election(resultElection2026General);
+
+        cityOfficeTermPrior = new CityOfficeTerm(resultCityCouncilor);
+        electionPrior = new Election(resultElection2024General);
+
+
+        cityOfficeTerm.setCityOffice(cityOffice);
+        cityOfficeTerm.setElection(election);
+
+        cityOfficeTermPrior.setCityOffice(cityOffice);
+        cityOfficeTermPrior.setElection(electionPrior);
+      });
+
+      afterAll(() => {
+        cityOfficeTerm = undefined;
+        cityOfficeTermPrior = undefined;
+        election = undefined;
+        electionPrior = undefined;
+      });
+
+      test('returns the expected details', () => {
+        expect(person.getOverviewDetails({
+          terms: [cityOfficeTerm, cityOfficeTermPrior],
+        })).toEqual([
+          'John began serving a two-year term as City Councilor for District 3 on January 1, 2025. He was reelected to a four-year term in 2026.',
+        ]);
+      });
+    });
   });
 });
 
@@ -331,7 +364,7 @@ describe('adapt()', () => {
       overview: {
         label: 'Overview',
         labels: {
-          details: 'John was elected to a four-year term as City Councilor for District 2 starting on January 1, 2025.',
+          details: 'John was elected to a two-year term as City Councilor for District 3 starting on January 1, 2025.',
           intro: '<strong>John Doe</strong> has been lobbied as a City of Portland official.',
           title: 'Overview',
         },
