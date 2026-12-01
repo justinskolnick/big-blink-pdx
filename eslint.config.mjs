@@ -2,6 +2,7 @@
 
 import eslint from '@eslint/js';
 import globals from 'globals';
+import react from 'eslint-plugin-react';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -20,6 +21,7 @@ export default tseslint.config(
     ],
     plugins: {
       '@typescript-eslint': tseslint.plugin,
+      react,
     },
     languageOptions: {
       globals: {
@@ -175,6 +177,7 @@ export default tseslint.config(
           'avoidEscape': true,
         },
       ],
+      'react/jsx-uses-react': 'error',
       'semi': [
         'error',
         'always',
