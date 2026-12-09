@@ -182,7 +182,7 @@ CREATE TABLE `data_sources` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `type` varchar(12) DEFAULT NULL,
   `format` varchar(8) NOT NULL,
-  `title` varchar(64) DEFAULT NULL,
+  `title` varchar(128) DEFAULT NULL,
   `year` int(4) NOT NULL,
   `quarter` int(1) DEFAULT NULL,
   `quarter_id` int(11) DEFAULT NULL,
@@ -196,7 +196,7 @@ CREATE TABLE `data_sources` (
   PRIMARY KEY (`id`),
   KEY `fk_data_source_quarter` (`quarter_id`),
   CONSTRAINT `fk_data_source_quarter` FOREIGN KEY (`quarter_id`) REFERENCES `quarters` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=140 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=141 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -345,7 +345,8 @@ INSERT INTO `data_sources` VALUES
 (136,'registration','csv','Lobbying Registration Report for Q2 2026',2026,2,50,NULL,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=registration&registrationQtr=2&registrationYear=2026&submit=View%20Report',0,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=registration&registrationQtr=2&registrationYear=2026&submit=View%20Report&csv=1','2026-07-30 17:27:01','2026-07-30 17:34:55',NULL),
 (137,'activity','csv','Lobbying Activity Report for Q2 2026',2026,2,50,NULL,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=lobbyingActivities&activitiesQtr=1&activitiesYear=2026&submit=View+Report',0,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=lobbyingActivities&activitiesQtr=1&activitiesYear=2026&submit=View+Report&csv=1','2026-07-30 19:55:42','2026-07-30 20:01:08',NULL),
 (138,'registration','csv','Lobbying Registration Report for Q3 2026',2026,3,51,NULL,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=registration&registrationQtr=3&registrationYear=2026&submit=View%20Report',0,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=registration&registrationQtr=3&registrationYear=2026&submit=View%20Report&csv=1','2026-10-19 16:32:25','2026-10-19 16:42:04',NULL),
-(139,'activity','csv','Lobbying Activity Report for Q3 2026',2026,3,51,NULL,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=lobbyingActivities&activitiesQtr=3&activitiesYear=2026&submit=View+Report',0,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=lobbyingActivities&activitiesQtr=3&activitiesYear=2026&submit=View+Report&csv=1','2026-10-30 17:48:31','2026-10-30 17:54:45',NULL);
+(139,'activity','csv','Lobbying Activity Report for Q3 2026',2026,3,51,NULL,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=lobbyingActivities&activitiesQtr=3&activitiesYear=2026&submit=View+Report',0,'https://www.portlandoregon.gov/auditor/lobbyist/reports.cfm?action=Reports&reportType=lobbyingActivities&activitiesQtr=3&activitiesYear=2026&submit=View+Report&csv=1','2026-10-30 17:48:31','2026-10-30 17:54:45',NULL),
+(140,'election','pdf','Certify abstract of votes cast and candidates elected at the Municipal General Election held on November 3, 2026',2026,NULL,NULL,11,'https://www.portland.gov/council/documents/report/placed-file/2026-441',0,'https://www.portland.gov/sites/default/files/council-documents/2026/Exhibit-A---Report-to-Council-for-Nov-3-2026-Election_0.pdf','2026-12-09 21:12:57','2026-12-09 21:21:14',NULL);
 /*!40000 ALTER TABLE `data_sources` ENABLE KEYS */;
 UNLOCK TABLES;
 commit;
@@ -82039,4 +82040,4 @@ commit;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-01 21:06:31
+-- Dump completed on 2026-12-09 21:22:56
